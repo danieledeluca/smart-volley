@@ -10,6 +10,7 @@ import type { findEnrollment, findEnrollments, findEnrollmentsForExport } from '
 import { $t } from '../../../shared/utils/i18n';
 import { FILE_ACCEPTED_TYPES, FILE_MAX_SIZE } from '../../utils/constants';
 import { formatFileSize } from '../../utils/formatters';
+import { NullOrEmptyToUndefinedSchema } from '../../utils/zod-schemas';
 import { athlete } from './athlete';
 import { course } from './course';
 import { season } from './season';
@@ -64,9 +65,9 @@ const PaymentDateSchema = z.string().optional();
 const PaymentTypeSchema = z.enum(enrollmentPaymentType.enumValues).optional();
 
 export const InsertEnrollment = createInsertSchema(enrollment, {
-    athleteId: z.coerce.number($t('form.field.athlete_id.required')),
-    seasonId: z.coerce.number($t('form.field.season_id.required')),
-    courseId: z.coerce.number($t('form.field.course_id.required')),
+    athleteId: NullOrEmptyToUndefinedSchema(z.coerce.number($t('form.field.athlete_id.required'))),
+    seasonId: NullOrEmptyToUndefinedSchema(z.coerce.number($t('form.field.season_id.required'))),
+    courseId: NullOrEmptyToUndefinedSchema(z.coerce.number($t('form.field.course_id.required'))),
     firstPayment: PaymentAmountSchema,
     firstPaymentDate: PaymentDateSchema,
     firstPaymentType: PaymentTypeSchema,

@@ -9,6 +9,15 @@ const PHONE_NUMBER_REGEX = /^\+?\d{7,15}$/;
 // Generic schemas
 const OptionalStringSchema = z.string().trim().transform((value) => value || undefined).optional();
 
+export function NullOrEmptyToUndefinedSchema<T extends z.ZodType>(schema: T) {
+    return z.preprocess(
+        (value) => value === null || value === ''
+            ? undefined
+            : value,
+        schema,
+    );
+}
+
 // Field schemas
 export const NameSchema = z.string($t('form.field.name.required')).trim().nonempty($t('form.field.name.required'));
 export const FiscalCodeSchema = z.string($t('form.field.fiscal_code.required'))

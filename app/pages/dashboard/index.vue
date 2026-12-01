@@ -34,7 +34,7 @@ const formField = computed<FormField<{ seasonId?: number }>>(() => {
 <template>
     <DashboardPanel :title="$t('page.dashboard.title')">
         <template #right>
-            <FormField v-model="seasonId" :field="formField" :showDeleteButton="false" />
+            <FormField v-model="seasonId" :field="formField" />
         </template>
         <template v-if="statsPending && !stats">
             <div class="flex gap-4">

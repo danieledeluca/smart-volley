@@ -68,7 +68,7 @@ export const InsertAthlete = createInsertSchema(athlete, {
     phoneNumber: PhoneNumberSchema,
     email: EmailSchema,
     parentId: z.union([
-        z.literal('').transform(() => undefined),
+        z.literal(['', null]).transform(() => undefined),
         z.coerce.number(),
     ]).optional(),
 }).extend({

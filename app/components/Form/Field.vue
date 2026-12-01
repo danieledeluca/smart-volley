@@ -107,7 +107,6 @@ function showField(field: FormField<T>) {
                     v-bind="field.selectProps"
                     class="w-full"
                     valueKey="value"
-                    clear
                 />
                 <FormNoData v-else />
             </div>

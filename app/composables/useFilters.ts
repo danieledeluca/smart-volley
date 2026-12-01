@@ -74,6 +74,7 @@ export function useFilters<K extends keyof Filters>(formType: K) {
                             icon: 'i-lucide-calendar',
                             items: seasonsItems.value,
                             loading: seasonsPending.value,
+                            clear: true,
                         },
                     },
                     {
@@ -103,6 +104,7 @@ export function useFilters<K extends keyof Filters>(formType: K) {
                             icon: 'i-lucide-dumbbell',
                             items: coursesItems.value,
                             loading: coursesPending.value,
+                            clear: true,
                         },
                     },
                 ],

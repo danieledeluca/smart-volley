@@ -61,7 +61,9 @@ type SelectField = {
 
 type SelectMenuField = {
     renderAs: 'select-menu';
-    selectProps?: Omit<SelectMenuProps, 'valueKey'>;
+    selectProps?: Omit<SelectMenuProps, 'valueKey' | 'clear'> & {
+        clear?: boolean | Partial<Omit<ButtonProps, 'color' | 'variant' | 'size'>>;
+    };
 };
 
 export type FormField<T> = {
