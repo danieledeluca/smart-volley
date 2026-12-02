@@ -37,27 +37,21 @@ const formField = computed<FormField<{ seasonId?: number }>>(() => {
             <FormField v-model="seasonId" :field="formField" />
         </template>
         <template v-if="statsPending && !stats">
-            <div class="flex gap-4">
-                <USkeleton class="size-8" />
-                <USkeleton class="h-8 w-full max-w-24" />
-            </div>
-            <div class="grid gap-4 sm:grid-cols-2 sm:gap-6 md:grid-cols-6">
-                <USkeleton v-for="n in 2" :key="n" class="size-8 h-40 w-full md:col-span-2" />
-                <USkeleton class="size-8 h-40 w-full sm:col-span-2 md:col-span-2" />
-                <USkeleton v-for="n in 2" :key="n" class="size-8 h-40 w-full md:col-span-3" />
-            </div>
-            <div class="py-2">
-                <USkeleton class="h-1 w-full" />
-            </div>
-            <div class="flex gap-4">
-                <USkeleton class="size-8" />
-                <USkeleton class="h-8 w-full max-w-24" />
-            </div>
-            <div class="grid gap-4 sm:grid-cols-2 sm:gap-6 md:grid-cols-6">
-                <USkeleton v-for="n in 2" :key="n" class="size-8 h-40 w-full md:col-span-2" />
-                <USkeleton class="size-8 h-40 w-full sm:col-span-2 md:col-span-2" />
-                <USkeleton v-for="n in 2" :key="n" class="size-8 h-40 w-full md:col-span-3" />
-            </div>
+            <template v-for="n in 2" :key="n">
+                <div class="flex gap-4">
+                    <USkeleton class="size-8" />
+                    <USkeleton class="h-8 w-full max-w-24" />
+                </div>
+                <div class="grid gap-4 sm:grid-cols-2 sm:gap-6 md:grid-cols-6">
+                    <USkeleton v-for="m in 2" :key="m" class="h-40 w-full md:col-span-2" />
+                    <USkeleton class="h-40 w-full sm:col-span-2 md:col-span-2" />
+                    <USkeleton v-for="m in 2" :key="m" class="h-40 w-full md:col-span-3" />
+                </div>
+                <USkeleton class="min-h-75 w-full" />
+                <div class="py-2">
+                    <USkeleton class="min-h-1 w-full" />
+                </div>
+            </template>
         </template>
         <AppError v-else-if="statsError" :error="statsError" />
         <template v-else-if="stats && stats.length > 0">
@@ -79,6 +73,7 @@ const formField = computed<FormField<{ seasonId?: number }>>(() => {
                         }"
                     />
                 </div>
+                <DashboardCoursesChart :courses="activityStats.courses" />
                 <USeparator v-if="index !== stats.length - 1" icon="i-lucide-zap" />
             </template>
         </template>

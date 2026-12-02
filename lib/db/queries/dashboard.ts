@@ -1,5 +1,3 @@
-import type { SerializeObject } from 'nitropack';
-
 import { eq, sql } from 'drizzle-orm';
 
 import db from '..';
@@ -17,24 +15,45 @@ export async function findDashboardStats(seasonStartYear: number) {
         AND ${enrollment.certificateExpirationDate} > current_date
         AND ${enrollment.certificateExpirationDate} <= current_date + 30`;
 
-    return await db.select({
-        activityId: activity.id,
-        activityName: activity.name,
-        activityIcon: activity.icon,
-        totalEnrollments: sql<number>`count(*)::int`,
-        totalPayments: sql<string>`coalesce(sum(${payments}), 0)::text`,
-        currentEnrollments: sql<number>`(count(*) FILTER (WHERE ${inCurrent}))::int`,
-        previousEnrollments: sql<number>`(count(*) FILTER (WHERE ${inPrevious}))::int`,
-        currentPayments: sql<string>`coalesce(sum(${payments}) FILTER (WHERE ${inCurrent}), 0)::text`,
-        previousPayments: sql<string>`coalesce(sum(${payments}) FILTER (WHERE ${inPrevious}), 0)::text`,
-        expiringCertificates: sql<number>`(count(*) FILTER (WHERE ${expiring}))::int`,
-    })
-        .from(enrollment)
-        .innerJoin(season, eq(enrollment.seasonId, season.id))
-        .innerJoin(course, eq(enrollment.courseId, course.id))
-        .innerJoin(activity, eq(course.activityId, activity.id))
-        .groupBy(activity.id, activity.name)
-        .orderBy(activity.name);
+    const [activityStats, courseStats] = await Promise.all([
+        db.select({
+            activityId: activity.id,
+            activityName: activity.name,
+            activityIcon: activity.icon,
+            totalEnrollments: sql<number>`count(*)::int`,
+            totalPayments: sql<string>`coalesce(sum(${payments}), 0)::text`,
+            currentEnrollments: sql<number>`(count(*) FILTER (WHERE ${inCurrent}))::int`,
+            previousEnrollments: sql<number>`(count(*) FILTER (WHERE ${inPrevious}))::int`,
+            currentPayments: sql<string>`coalesce(sum(${payments}) FILTER (WHERE ${inCurrent}), 0)::text`,
+            previousPayments: sql<string>`coalesce(sum(${payments}) FILTER (WHERE ${inPrevious}), 0)::text`,
+            expiringCertificates: sql<number>`(count(*) FILTER (WHERE ${expiring}))::int`,
+        })
+            .from(enrollment)
+            .innerJoin(season, eq(enrollment.seasonId, season.id))
+            .innerJoin(course, eq(enrollment.courseId, course.id))
+            .innerJoin(activity, eq(course.activityId, activity.id))
+            .groupBy(activity.id, activity.name)
+            .orderBy(activity.name),
+        db.select({
+            activityId: course.activityId,
+            courseId: course.id,
+            courseCode: course.code,
+            courseName: course.name,
+            currentPayments: sql<string>`coalesce(sum(${payments}), 0)::text`,
+        })
+            .from(enrollment)
+            .innerJoin(season, eq(enrollment.seasonId, season.id))
+            .innerJoin(course, eq(enrollment.courseId, course.id))
+            .where(inCurrent)
+            .groupBy(course.id)
+            .having(sql`sum(${payments}) > 0`)
+            .orderBy(course.name),
+    ]);
+
+    return activityStats.map((stats) => ({
+        ...stats,
+        courses: courseStats.filter((row) => row.activityId === stats.activityId),
+    }));
 }
 
-export type SelectDashboardStats = SerializeObject<Awaited<ReturnType<typeof findDashboardStats>>[number]>;
+export type SelectDashboardStats = Awaited<ReturnType<typeof findDashboardStats>>[number];
