@@ -27,7 +27,6 @@ export const useDashboardStore = defineStore('dashboard', () => {
         stats,
         statsPending,
         statsError,
-        seasons,
         seasonsItems,
         seasonsPending,
         seasonId,

@@ -20,8 +20,6 @@ export async function findDashboardStats(seasonStartYear: number) {
             activityId: activity.id,
             activityName: activity.name,
             activityIcon: activity.icon,
-            totalEnrollments: sql<number>`count(*)::int`,
-            totalPayments: sql<string>`coalesce(sum(${payments}), 0)::text`,
             currentEnrollments: sql<number>`(count(*) FILTER (WHERE ${inCurrent}))::int`,
             previousEnrollments: sql<number>`(count(*) FILTER (WHERE ${inPrevious}))::int`,
             currentPayments: sql<string>`coalesce(sum(${payments}) FILTER (WHERE ${inCurrent}), 0)::text`,

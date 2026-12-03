@@ -8,12 +8,12 @@ import type {
     InputDateProps,
     InputNumberProps,
     InputProps,
+    PageCardProps,
     RadioGroupProps,
     SelectMenuProps,
     SelectProps,
 } from '@nuxt/ui';
 import type { SortDirection } from '@tanstack/vue-table';
-import type { RouteLocationAsPathGeneric, RouteLocationAsRelativeGeneric } from 'vue-router';
 
 type InputField = {
     renderAs: 'input';
@@ -85,13 +85,8 @@ export type FormFieldGroup<T> = {
 };
 
 export type DashboardCard = {
-    icon: string;
-    iconColor?: ButtonProps['color'];
-    title: string;
-    description: string;
-    badgeLabel?: string;
-    badgeColor?: BadgeProps['color'];
-    link?: string | RouteLocationAsRelativeGeneric | RouteLocationAsPathGeneric;
+    pageCardProps: Omit<PageCardProps, 'variant' | 'class' | 'ui'>;
+    badgeProps?: Omit<BadgeProps, 'variant' | 'class'>;
 };
 
 export type TableSorting<T = Record<string, unknown>> = {

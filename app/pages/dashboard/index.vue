@@ -9,7 +9,6 @@ const {
     stats,
     statsPending,
     statsError,
-    seasons,
     seasonsItems,
     seasonsPending,
     seasonId,
@@ -65,7 +64,6 @@ const formField = computed<FormField<{ seasonId?: number }>>(() => {
                         v-for="(card, cardIndex) in getDashboardCards(activityStats, seasonId)"
                         :key="cardIndex"
                         v-bind="card"
-                        :badgeLabel="card.badgeLabel || `${seasons?.at(-1)?.startYear}/${seasons?.[0]?.endYear}`"
                         :class="{
                             'md:col-span-2': cardIndex === 0 || cardIndex === 1 || cardIndex === 2,
                             'md:col-span-3': cardIndex === 3 || cardIndex === 4,

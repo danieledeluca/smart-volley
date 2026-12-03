@@ -20,7 +20,7 @@ const courses = computed(() => {
         type="bar"
         :data="courses"
         index="name"
-        :categories="[{ key: 'payments', label: 'Totale pagamenti' }]"
+        :categories="[{ key: 'payments', label: $t('card.dashboard.total_payments') }]"
         :format="(value) => formatPrice(value.toString())"
     />
 </template>

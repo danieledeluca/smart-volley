@@ -46,8 +46,8 @@ export const translations = {
         dashboard: {
             enrollments: 'Iscrizioni',
             expiring_certificates: 'Certificati in scadenza',
+            expiring_certificates_badge: 'Entro 30gg',
             payments: 'Pagamenti',
-            total_enrollments: 'Totale iscrizioni',
             total_payments: 'Totale pagamenti',
         },
         enrollment_details: {
