@@ -17,14 +17,15 @@ watch(
             duration: 0,
             actions: [
                 {
-                    label: $t('pwa.install.action_install'),
+                    label: $t('pwa.install.action.install'),
                     loadingAuto: true,
                     onClick: async () => {
                         await $pwa?.install();
                     },
                 },
                 {
-                    label: $t('pwa.install.action_cancel'),
+                    label: $t('pwa.install.action.cancel'),
+                    variant: 'outline',
                     color: 'neutral',
                     onClick: () => {
                         $pwa?.cancelInstall();
@@ -47,18 +48,19 @@ watch(
             id: 'pwa-refresh',
             title: $t('pwa.update.title'),
             description: $t('pwa.update.description'),
+            icon: 'i-lucide-refresh-cw',
             duration: 0,
             actions: [
                 {
-                    label: $t('pwa.update.action_update'),
-                    icon: 'i-lucide-refresh-cw',
+                    label: $t('pwa.update.action.update'),
                     loadingAuto: true,
                     onClick: async () => {
                         await $pwa?.updateServiceWorker();
                     },
                 },
                 {
-                    label: $t('pwa.update.action_later'),
+                    label: $t('pwa.update.action.later'),
+                    variant: 'outline',
                     color: 'neutral',
                     onClick: () => {
                         $pwa?.cancelPrompt();

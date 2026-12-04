@@ -68,7 +68,7 @@ export default defineNuxtConfig({
         manifest: {
             name: 'Smart Volley',
             short_name: 'Smart Volley',
-            description: 'Gestione associazione sportiva Vis et Virtus',
+            description: 'Piattaforma di gestione per l\'associazione sportiva Vis et Virtus',
             theme_color: '#ffffff',
             background_color: '#ffffff',
             display: 'standalone',

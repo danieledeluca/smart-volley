@@ -561,15 +561,19 @@ export const translations = {
     },
     pwa: {
         install: {
-            action_cancel: 'Annulla',
-            action_install: 'Installa',
-            description: 'Aggiungi Smart Volley alla schermata principale per un accesso più rapido.',
-            title: 'Installa l\'app',
+            action: {
+                cancel: 'Non ora',
+                install: 'Installa',
+            },
+            description: 'Installa l\'app per accedere rapidamente a Smart Volley e averla sempre a portata di mano.',
+            title: 'Installa Smart Volley',
         },
         update: {
-            action_later: 'Più tardi',
-            action_update: 'Aggiorna',
-            description: 'È disponibile una nuova versione di Smart Volley.',
+            action: {
+                later: 'Più tardi',
+                update: 'Aggiorna ora',
+            },
+            description: 'Una nuova versione è disponibile: aggiorna per usufruire delle ultime funzionalità.',
             title: 'Aggiornamento disponibile',
         },
     },
