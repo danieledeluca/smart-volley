@@ -15,6 +15,8 @@ useHead({
 
 <template>
     <UApp :locale="it">
+        <NuxtPwaManifest />
+        <PwaPrompts />
         <NuxtLayout>
             <NuxtPage />
         </NuxtLayout>

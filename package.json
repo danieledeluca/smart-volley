@@ -16,6 +16,7 @@
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
     "db:seed": "tsx lib/db/seed.ts",
+    "generate:pwa:assets": "pwa-assets-generator -p minimal-2023 public/logo-small.png",
     "vercel-build": "if [ \"$VERCEL_ENV\" = \"production\" ]; then npm run db:migrate; fi && npm run build"
   },
   "dependencies": {
@@ -31,6 +32,7 @@
     "@pinia/nuxt": "^1.0.2",
     "@tanstack/charts": "^1.5.0",
     "@tanstack/vue-table": "^8.21.3",
+    "@vite-pwa/nuxt": "^2.0.5",
     "@vueuse/core": "^15.0.0",
     "better-auth": "^1.6.29",
     "dotenv": "^18.0.0",
@@ -53,6 +55,7 @@
     "@types/google.maps": "^3.66.10",
     "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
+    "@vite-pwa/assets-generator": "^2.0.0",
     "drizzle-kit": "^0.31.11",
     "drizzle-zod": "^0.8.3",
     "eslint-plugin-better-tailwindcss": "^4.11.0",

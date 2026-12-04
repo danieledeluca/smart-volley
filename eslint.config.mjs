@@ -83,6 +83,7 @@ export default withNuxt(
                 'vue/no-multiple-template-root': ['off'],
                 'vue/prop-name-casing': ['error', 'camelCase'],
                 'vue/v-on-event-hyphenation': ['error', 'never'],
+                'curly': ['error'],
             },
         },
     ),
