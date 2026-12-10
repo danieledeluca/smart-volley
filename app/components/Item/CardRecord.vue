@@ -19,13 +19,15 @@ const actionsRef = useTemplateRef('actionsRef');
         </div>
         <div class="relative flex">
             <slot>
-                <div
-                    class="truncate"
-                    :class="!!slots.actions ? 'max-w-[calc(100%-(var(--spacing)*2)-var(--action-width))]' : undefined"
-                    :style="{ '--action-width': !!slots.actions ? `${actionsRef?.clientWidth || 0}px` : undefined }"
-                >
-                    {{ value ?? EMPTY_VALUE }}
-                </div>
+                <UTooltip :text="value ?? undefined">
+                    <div
+                        class="truncate"
+                        :class="!!slots.actions ? 'max-w-[calc(100%-(var(--spacing)*2)-var(--action-width))]' : undefined"
+                        :style="{ '--action-width': !!slots.actions ? `${actionsRef?.clientWidth || 0}px` : undefined }"
+                    >
+                        {{ value ?? EMPTY_VALUE }}
+                    </div>
+                </UTooltip>
             </slot>
             <div ref="actionsRef" class="absolute top-1/2 right-0 flex -translate-y-1/2 gap-2">
                 <slot name="actions" />

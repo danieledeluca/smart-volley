@@ -1,7 +1,10 @@
 <script setup lang="ts">
-import type { ButtonProps, DropdownMenuItem, DropdownMenuProps, UserProps } from '@nuxt/ui';
+import type { AvatarProps, ButtonProps, DropdownMenuItem, DropdownMenuProps, UserProps } from '@nuxt/ui';
 
-const { dropdownMenuProps, buttonProps, userProps } = defineProps<{
+const { showMenuButton, collapsed, additionalItems, dropdownMenuProps, buttonProps, userProps } = defineProps<{
+    showMenuButton?: boolean;
+    collapsed?: boolean;
+    additionalItems?: DropdownMenuItem[];
     dropdownMenuProps?: Omit<DropdownMenuProps, 'items' | 'modal'>;
     buttonProps?: Omit<ButtonProps, 'label' | 'icon' | 'loading'>;
     userProps?: Omit<UserProps, 'name' | 'description' | 'avatar'>;
@@ -11,52 +14,89 @@ const authStore = useAuthStore();
 
 const { user, isLoading } = storeToRefs(authStore);
 
-const dropdownMenuItems = computed<DropdownMenuItem[]>(() => {
-    return [
+const userRole = computed(() => user.value?.role
+    ? $t(`auth.role.${user.value.role.toString()}`)
+    : $t('auth.role.waiting'));
+const userAvatarProps = computed<AvatarProps>(() => {
+    const showUserImage = Boolean(user.value?.image) && !isLoading.value;
+
+    return {
+        src: showUserImage
+            ? user.value?.image ?? undefined
+            : undefined,
+        alt: user.value?.name,
+        loading: showUserImage ? 'lazy' : undefined,
+        icon: isLoading.value ? 'i-lucide-loader-circle' : undefined,
+        ui: {
+            icon: 'animate-spin',
+        },
+    };
+});
+
+const dropdownMenuItems = computed(() => {
+    const items: DropdownMenuItem[][] = [
+        [
+            {
+                type: 'label',
+                label: `${user.value?.name} (${userRole.value})`,
+                avatar: userAvatarProps.value,
+            },
+        ],
+    ];
+
+    if (additionalItems) {
+        items.push(additionalItems);
+    }
+
+    items.push([
         {
             label: $t('auth.sign_out'),
             icon: 'i-lucide-log-out',
             color: 'error',
             onSelect: () => authStore.signOut(),
         },
-    ];
+    ]);
+
+    return items;
 });
 </script>
 
 <template>
-    <UDropdownMenu
-        v-if="user"
-        v-bind="dropdownMenuProps"
-        :items="dropdownMenuItems"
-        :modal="false"
-        :content="{
-            align: 'end',
-        }"
-    >
-        <UButton v-bind="buttonProps" :disabled="isLoading" class="min-w-0 data-[state=open]:bg-elevated">
-            <UUser
-                v-bind="userProps"
-                :name="user.name"
-                :description="user.role ? $t(`auth.role.${user.role.toString()}`) : $t('auth.role.waiting')"
-                class="text-start"
-                :avatar="{
-                    src: user.image && !isLoading ? user.image : undefined,
-                    alt: user.name,
-                    loading: user.image && !isLoading ? 'lazy' : undefined,
-                    icon: isLoading ? 'i-lucide-loader-circle' : undefined,
-                    ui: {
-                        icon: 'animate-spin',
-                    },
-                }"
-                :ui="{
-                    root: 'min-w-0',
-                    wrapper: 'min-w-0',
-                    name: 'truncate',
-                    description: 'truncate',
-                }"
+    <template v-if="user">
+        <UDropdownMenu
+            v-bind="dropdownMenuProps"
+            :items="dropdownMenuItems"
+            :modal="false"
+            :ui="{ content: collapsed ? 'w-48' : 'w-(--reka-dropdown-menu-trigger-width)' }"
+        >
+            <UButton
+                v-if="showMenuButton"
+                variant="ghost"
+                color="neutral"
+                icon="i-lucide-menu"
             />
-        </UButton>
-    </UDropdownMenu>
+            <UButton
+                v-else
+                v-bind="buttonProps"
+                :disabled="isLoading"
+                class="min-w-0 data-[state=open]:bg-elevated"
+            >
+                <UUser
+                    v-bind="userProps"
+                    :name="user.name"
+                    :description="userRole"
+                    class="text-start"
+                    :avatar="userAvatarProps"
+                    :ui="{
+                        root: 'min-w-0',
+                        wrapper: 'min-w-0',
+                        name: 'truncate',
+                        description: 'truncate',
+                    }"
+                />
+            </UButton>
+        </UDropdownMenu>
+    </template>
     <UButton
         v-else
         v-bind="buttonProps"

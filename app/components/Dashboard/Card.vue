@@ -7,16 +7,22 @@ const { pageCardProps, badgeProps } = defineProps<DashboardCard>();
         variant="subtle"
         v-bind="pageCardProps"
         :ui="{
-            leading: 'mb-6',
-            title: 'text-sm text-muted font-normal',
+            container: 'min-w-0',
+            body: 'w-full',
+            title: 'flex items-center gap-2',
             description: 'text-3xl font-semibold text-highlighted',
         }"
     >
-        <UBadge
-            v-if="badgeProps"
-            v-bind="badgeProps"
-            variant="subtle"
-            class="absolute top-4 right-4 sm:top-6 sm:right-6"
-        />
+        <template #title>
+            <div class="truncate text-sm font-normal text-muted">
+                {{ pageCardProps.title }}
+            </div>
+            <UBadge
+                v-if="badgeProps"
+                v-bind="badgeProps"
+                variant="subtle"
+                class="ml-auto"
+            />
+        </template>
     </UPageCard>
 </template>

@@ -38,6 +38,7 @@ const enrollmentPaymentsTableColumns = getEnrollmentPaymentsTableColumns(['name'
             >
                 <EnrollmentDetailsActions
                     :enrollmentId="enrollment.id"
+                    :athleteId="enrollment.athlete.id"
                     @deleteSuccess="navigateTo('/dashboard/enrollments')"
                     @editSuccess="$event ? refresh() : undefined"
                 />

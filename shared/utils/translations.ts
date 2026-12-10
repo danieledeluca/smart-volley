@@ -10,6 +10,7 @@ export const translations = {
         edit: 'Modifica',
         label: 'Azioni',
         prevent_select: 'Seleziona almeno una riga',
+        view_athlete_details: 'Vedi dettagli atleta',
         view_details: 'Vedi dettagli',
     },
     auth: {
@@ -429,6 +430,11 @@ export const translations = {
         settings: {
             label: 'Impostazioni',
             users: 'Utenti',
+        },
+        appearance: {
+            label: 'Aspetto',
+            light: 'Chiaro',
+            dark: 'Scuro',
         },
     },
     page: {

@@ -24,7 +24,12 @@ const {
 
 const tableColumns = getEnrollmentsTableColumns(_tableColumns);
 tableColumns.unshift(getSelectTableColumn());
-tableColumns.push(getActionsTableColumn(DetailsActions, (row) => ({ enrollmentId: row.id })));
+tableColumns.push(getActionsTableColumn(DetailsActions, (row) => {
+    return {
+        enrollmentId: row.id,
+        athleteId: row.athlete.id,
+    };
+}));
 </script>
 
 <template>

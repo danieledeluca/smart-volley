@@ -5,6 +5,7 @@ import Actions from '~/components/Details/Actions.vue';
 
 const { enrollmentId } = defineProps<{
     enrollmentId: number;
+    athleteId: number;
 }>();
 
 const emit = defineEmits<{
@@ -103,6 +104,11 @@ function handleEditSuccess(id?: number) {
             isLoading: isDeleting,
         }"
         :additionalItems="[
+            {
+                label: $t('action.view_athlete_details'),
+                icon: 'i-lucide-user',
+                to: `/dashboard/athletes/${athleteId}`,
+            },
             {
                 label: $t('action.download_csv'),
                 icon: 'i-lucide-file-spreadsheet',

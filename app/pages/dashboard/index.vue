@@ -16,12 +16,11 @@ const {
 
 const formField = computed<FormField<{ seasonId?: number }>>(() => {
     return {
-        renderAs: 'select-menu',
+        renderAs: 'select',
         formFieldProps: {
             name: 'seasonId',
         },
         selectProps: {
-            placeholder: $t('form.field.season_id.placeholder'),
             icon: 'i-lucide-calendar',
             items: seasonsItems.value,
             loading: seasonsPending.value,
