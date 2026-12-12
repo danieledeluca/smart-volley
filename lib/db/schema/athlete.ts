@@ -62,7 +62,7 @@ export const athleteRelations = relations(athlete, ({ one, many }) => {
 
 export const InsertAthlete = createInsertSchema(athlete, {
     name: NameSchema,
-    birthdate: z.string($t('form.field.birthdate.required'))
+    birthdate: z.string($t('form.error.required'))
         .refine((value) => new Date(value) <= new Date(), $t('form.field.birthdate.error')),
     fiscalCode: FiscalCodeSchema,
     phoneNumber: PhoneNumberSchema,

@@ -19,8 +19,8 @@ export function NullOrEmptyToUndefinedSchema<T extends z.ZodType>(schema: T) {
 }
 
 // Field schemas
-export const NameSchema = z.string($t('form.field.name.required')).trim().nonempty($t('form.field.name.required'));
-export const FiscalCodeSchema = z.string($t('form.field.fiscal_code.required'))
+export const NameSchema = z.string($t('form.error.required')).trim().nonempty($t('form.error.required'));
+export const FiscalCodeSchema = z.string($t('form.error.required'))
     .trim()
     .transform((value) => value.toUpperCase())
     .pipe(z.string().regex(FISCAL_CODE_REGEX, $t('form.field.fiscal_code.error')));
@@ -38,7 +38,7 @@ export const BirthplaceSchema = z.object({
     country: OptionalStringSchema,
     formattedAddress: OptionalStringSchema,
     placeId: OptionalStringSchema,
-}, $t('form.field.birthplace.required')).superRefine((data, ctx) => {
+}, $t('form.error.required')).superRefine((data, ctx) => {
     if (!data.country || !data.formattedAddress || !data.placeId) {
         ctx.addIssue({
             code: 'custom',
@@ -66,7 +66,7 @@ export const AddressSchema = z.object({
     country: OptionalStringSchema,
     formattedAddress: OptionalStringSchema,
     placeId: OptionalStringSchema,
-}, $t('form.field.address.required')).superRefine((data, ctx) => {
+}, $t('form.error.required')).superRefine((data, ctx) => {
     const isComplete = Object.values(data).every((value) => Boolean(value));
 
     if (!isComplete) {

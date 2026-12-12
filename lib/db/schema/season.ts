@@ -25,8 +25,8 @@ export const seasonRelations = relations(season, ({ many }) => {
 });
 
 export const InsertSeason = createInsertSchema(season, {
-    startYear: z.coerce.number($t('form.field.start_year.required')).transform((value) => Number(value)),
-    endYear: z.coerce.number($t('form.field.end_year.required')).transform((value) => Number(value)),
+    startYear: z.coerce.number($t('form.error.required')).transform((value) => Number(value)),
+    endYear: z.coerce.number($t('form.error.required')).transform((value) => Number(value)),
 }).omit({
     createdAt: true,
     updatedAt: true,

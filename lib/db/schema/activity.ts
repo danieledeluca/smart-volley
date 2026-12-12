@@ -25,10 +25,10 @@ export const activityRelations = relations(activity, ({ many }) => {
 });
 
 export const InsertActivity = createInsertSchema(activity, {
-    name: z.string($t('form.field.activity_name.required')).trim().nonempty($t('form.field.activity_name.required')),
-    icon: z.string($t('form.field.activity_icon.required'))
+    name: z.string($t('form.error.required')).trim().nonempty($t('form.error.required')),
+    icon: z.string($t('form.error.required'))
         .trim()
-        .nonempty($t('form.field.activity_icon.required'))
+        .nonempty($t('form.error.required'))
         .transform(normalizeActivityIcon)
         .refine(isValidActivityIcon, $t('form.field.activity_icon.error')),
 }).omit({

@@ -33,9 +33,9 @@ export const courseRelations = relations(course, ({ one, many }) => {
 });
 
 export const InsertCourse = createInsertSchema(course, {
-    code: z.string($t('form.field.course_code.required')).trim().nonempty($t('form.field.course_code.required')),
-    name: z.string($t('form.field.course_name.required')).trim().nonempty($t('form.field.course_name.required')),
-    activityId: z.coerce.number($t('form.field.activity_id.required')),
+    code: z.string($t('form.error.required')).trim().nonempty($t('form.error.required')),
+    name: z.string($t('form.error.required')).trim().nonempty($t('form.error.required')),
+    activityId: z.coerce.number($t('form.error.required')),
 }).omit({
     createdAt: true,
     updatedAt: true,

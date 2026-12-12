@@ -65,9 +65,9 @@ const PaymentDateSchema = z.string().optional();
 const PaymentTypeSchema = z.enum(enrollmentPaymentType.enumValues).optional();
 
 export const InsertEnrollment = createInsertSchema(enrollment, {
-    athleteId: NullOrEmptyToUndefinedSchema(z.coerce.number($t('form.field.athlete_id.required'))),
-    seasonId: NullOrEmptyToUndefinedSchema(z.coerce.number($t('form.field.season_id.required'))),
-    courseId: NullOrEmptyToUndefinedSchema(z.coerce.number($t('form.field.course_id.required'))),
+    athleteId: NullOrEmptyToUndefinedSchema(z.coerce.number($t('form.error.required'))),
+    seasonId: NullOrEmptyToUndefinedSchema(z.coerce.number($t('form.error.required'))),
+    courseId: NullOrEmptyToUndefinedSchema(z.coerce.number($t('form.error.required'))),
     firstPayment: PaymentAmountSchema,
     firstPaymentDate: PaymentDateSchema,
     firstPaymentType: PaymentTypeSchema,

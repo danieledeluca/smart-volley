@@ -9,7 +9,7 @@ export const translations = {
         download_csv: 'Download CSV',
         edit: 'Modifica',
         label: 'Azioni',
-        prevent_select: 'Seleziona almeno una riga',
+        prevent_select: 'Selezionare almeno un elemento',
         view_athlete_details: 'Vedi dettagli atleta',
         view_details: 'Vedi dettagli',
     },
@@ -53,7 +53,7 @@ export const translations = {
         },
         enrollment_details: {
             record: {
-                activity: 'Attività',
+                activity: 'Attività',
                 course: 'Corso',
                 season: 'Stagione',
             },
@@ -185,45 +185,41 @@ export const translations = {
                 title: 'Elimina {quantity} iscrizione/i',
             },
         },
+        error: {
+            required: 'Campo obbligatorio',
+        },
         field: {
             activity_icon: {
                 error: 'L\'icona non esiste nella libreria Lucide',
                 help: 'Scegli un\'icona dalla libreria Lucide. A destra vedi l\'anteprima.',
                 label: 'Icona',
                 placeholder: 'volleyball',
-                required: 'L\'icona è obbligatoria',
             },
             activity_id: {
                 label: 'Attività',
-                not_found: 'Attività non trovata',
-                required: 'L\'attività è obbligatoria',
+                not_found: 'Attività non trovata',
             },
             activity_name: {
                 duplicate: 'L\'attività esiste già',
                 label: 'Nome',
                 placeholder: 'Inserisci il nome',
-                required: 'Il nome è obbligatorio',
             },
             address: {
                 label: 'Indirizzo',
                 placeholder: 'Inserisci l\'indirizzo',
-                required: 'L\'indirizzo è obbligatorio',
                 valid: 'Seleziona un indirizzo valido',
             },
             athlete_id: {
                 not_found: 'Atleta non trovato',
                 placeholder: 'Seleziona un atleta',
-                required: 'L\'atleta è obbligatorio',
             },
             birthdate: {
                 error: 'La data di nascita deve essere nel passato',
                 label: 'Data di nascita',
-                required: 'La data di nascita è obbligatoria',
             },
             birthplace: {
                 label: 'Luogo di nascita',
                 placeholder: 'Inserisci il luogo di nascita',
-                required: 'Il luogo di nascita è obbligatorio',
                 valid: 'Seleziona un indirizzo valido',
             },
             certificate_expiration_date: {
@@ -253,18 +249,15 @@ export const translations = {
                 duplicate: 'Il corso esiste già',
                 label: 'Codice',
                 placeholder: 'Inserisci il codice',
-                required: 'Il codice è obbligatorio',
             },
             course_id: {
                 label: 'Corso',
                 not_found: 'Corso non trovato',
                 placeholder: 'Seleziona un corso',
-                required: 'Il corso è obbligatorio',
             },
             course_name: {
                 label: 'Nome',
                 placeholder: 'Inserisci il nome',
-                required: 'Il nome è obbligatorio',
             },
             email: {
                 duplicate: 'L\'email esiste già',
@@ -276,7 +269,6 @@ export const translations = {
                 error: 'L\'anno di fine deve essere un anno dopo l\'anno di partenza',
                 label: 'Anno di fine',
                 placeholder: 'Inserisci l\'anno di fine',
-                required: 'L\'anno di fine è obbligatorio',
             },
             enrollment: {
                 duplicate: 'L\'iscrizione per questo/a atleta, stagione e corso esiste già',
@@ -295,12 +287,10 @@ export const translations = {
                 error: 'Il codice fiscale non è valido',
                 label: 'Codice fiscale',
                 placeholder: 'Inserisci il codice fiscale',
-                required: 'Il codice fiscale è obbligatorio',
             },
             name: {
                 label: 'Cognome e nome',
                 placeholder: 'Inserisci il cognome e il nome',
-                required: 'Il cognome e il nome sono obbligatori',
             },
             parent_id: {
                 not_found: 'Genitore non trovato',
@@ -333,7 +323,6 @@ export const translations = {
                 label: 'Stagione',
                 not_found: 'Stagione non trovata',
                 placeholder: 'Seleziona una stagione',
-                required: 'La stagione è obbligatoria',
             },
             second_payment: {
                 label: 'Secondo pagamento',
@@ -341,7 +330,6 @@ export const translations = {
             start_year: {
                 label: 'Anno di inizio',
                 placeholder: 'Inserisci l\'anno di inizio',
-                required: 'L\'anno di inizio è obbligatorio',
             },
             third_payment: {
                 label: 'Terzo pagamento',
@@ -510,12 +498,12 @@ export const translations = {
                     dashboard: 'Dashboard',
                     waiting: 'In attesa di approvazione',
                 },
-                description: 'Smart Volley è la piattaforma digitale della società Vis et Virtus, pensata per semplificare la gestione degli atleti iscritti, tenere traccia delle iscrizioni e dei pagamenti, e monitorare la validità dei certificati medici.',
+                description: 'Smart Volley è la piattaforma digitale della società Vis et Virtus per la gestione degli atleti, delle iscrizioni, dei pagamenti e dei certificati medici.',
                 head_line: 'Vis et Virtus',
                 title: 'Smart Volley',
             },
             section: {
-                description: '<p>Per accedere ai contenuti della piattaforma è necessario effettuare il login con il tuo account <strong>Google</strong>.</p><p>Dopo il primo accesso, il tuo account sarà in attesa di approvazione. L\'amministratore dovrà assegnarti un ruolo prima che tu possa visualizzare i contenuti.</p>',
+                description: '<p>L\'accesso alla piattaforma è riservato agli utenti autorizzati tramite account <strong>Google</strong>.</p><p>Dopo il primo accesso, l\'account rimarrà in attesa di approvazione fino all\'assegnazione del ruolo da parte dell\'amministratore.</p>',
                 headline: 'Come funziona',
                 title: 'Benvenuto su Smart Volley',
             },
@@ -571,7 +559,7 @@ export const translations = {
                 cancel: 'Non ora',
                 install: 'Installa',
             },
-            description: 'Installa l\'app per accedere rapidamente a Smart Volley e averla sempre a portata di mano.',
+            description: 'Installa l\'app per accedere rapidamente a Smart Volley.',
             title: 'Installa Smart Volley',
         },
         update: {
@@ -585,7 +573,7 @@ export const translations = {
     },
     table: {
         column: {
-            activity: 'Attività',
+            activity: 'Attività',
             athlete: 'Atleta',
             certificate_download_url: 'Download certificato',
             certificate_expiration_date: 'Scadenza certificato',
@@ -611,8 +599,8 @@ export const translations = {
         global_filter: {
             placeholder: 'Filtra...',
         },
-        pagination: 'Visualizzati {start}-{end} di {total}',
-        row_selected: '{selected} di {total} righe selezionate',
+        pagination: 'Mostrati {start}-{end} su {total}',
+        row_selected: '{selected} selezionati su {total}',
         sort: {
             asc: 'Ascendente',
             desc: 'Discendente',
