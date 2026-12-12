@@ -1,13 +1,9 @@
 <script setup lang="ts">
 import type { InsertAthlete } from '~~/lib/db/schema';
 
-const { formAction } = defineProps<{
-    formAction: FormAction;
-}>();
-
 const state = defineModel<Partial<InsertAthlete>>('state', { required: true });
 
-const { formFields } = useForm('athlete', formAction);
+const { fields } = useAthleteForm();
 const parentFormRef = useTemplateRef('parentFormRef');
 
 const openParent = ref(false);
@@ -20,7 +16,7 @@ function handleSuccess(id?: number) {
 
 <template>
     <FormFieldGroup
-        v-for="(group, index) in formFields"
+        v-for="(group, index) in fields"
         :key="index"
         :title="group.title"
         :icon="group.icon"

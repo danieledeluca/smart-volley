@@ -17,7 +17,7 @@ const { data: athlete, pending, error } = useLazyFetch(`/api/athletes/${athleteI
 const { $csrfFetch } = useNuxtApp();
 const athletesStore = useAthletesStore();
 const athleteFormRef = useTemplateRef('athleteFormRef');
-const { initialState } = useForm('athlete');
+const { initialState } = useAthleteForm();
 
 const state = ref({ ...initialState });
 const updatedAthlete = ref<SelectAthlete>();

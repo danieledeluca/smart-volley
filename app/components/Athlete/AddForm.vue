@@ -11,7 +11,7 @@ const emit = defineEmits<{
 const { $csrfFetch } = useNuxtApp();
 const athletesStore = useAthletesStore();
 const athleteFormRef = useTemplateRef('athleteFormRef');
-const { initialState } = useForm('athlete');
+const { initialState } = useAthleteForm();
 
 const state = ref({ ...initialState });
 const insertedAthlete = ref<SelectAthlete>();

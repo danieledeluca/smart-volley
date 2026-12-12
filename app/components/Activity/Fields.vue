@@ -4,13 +4,9 @@ import type { InsertActivity } from '~~/lib/db/schema';
 import { ACTIVITY_ICON_PREFIX, DEFAULT_ACTIVITY_ICON } from '~~/lib/utils/constants';
 import { isValidActivityIcon, normalizeActivityIcon } from '~~/lib/utils/icons';
 
-const { formAction } = defineProps<{
-    formAction: FormAction;
-}>();
-
 const state = defineModel<Partial<InsertActivity>>('state', { required: true });
 
-const { formFields } = useForm('activity', formAction);
+const { fields } = useActivityForm();
 
 const normalizedIcon = computed(() => normalizeActivityIcon(state.value.icon || DEFAULT_ACTIVITY_ICON));
 const isValidIcon = computed(() => isValidActivityIcon(state.value.icon));
@@ -19,7 +15,7 @@ const isValidIcon = computed(() => isValidActivityIcon(state.value.icon));
 <template>
     <div class="space-y-4">
         <FormField
-            v-for="(field, index) in formFields"
+            v-for="(field, index) in fields"
             :key="index"
             v-model="state[field.formFieldProps.name]"
             :field

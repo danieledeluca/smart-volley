@@ -11,7 +11,7 @@ const emit = defineEmits<{
 const { $csrfFetch } = useNuxtApp();
 const parentsStore = useParentsStore();
 const parentFormRef = useTemplateRef('parentFormRef');
-const { initialState } = useForm('parent');
+const { initialState } = useParentForm();
 
 const state = ref({ ...initialState });
 const insertedParent = ref<SelectParent>();

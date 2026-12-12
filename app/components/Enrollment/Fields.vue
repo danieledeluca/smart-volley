@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { FormAction } from '~~/app/utils/types';
 import type { InsertEnrollment } from '~~/lib/db/schema';
 
 const { formAction } = defineProps<{
@@ -7,7 +8,7 @@ const { formAction } = defineProps<{
 
 const state = defineModel<Partial<InsertEnrollment>>('state', { required: true });
 
-const { formFields } = useForm('enrollment', formAction);
+const { fields } = useEnrollmentForm(formAction);
 
 const athleteFormRef = useTemplateRef('athleteFormRef');
 const seasonFormRef = useTemplateRef('seasonFormRef');
@@ -27,7 +28,7 @@ function handleSuccess<K extends keyof InsertEnrollment>(key: K, id?: InsertEnro
 
 <template>
     <FormFieldGroup
-        v-for="(group, index) in formFields"
+        v-for="(group, index) in fields"
         :key="index"
         :title="group.title"
         :icon="group.icon"

@@ -11,7 +11,7 @@ const emit = defineEmits<{
 const { $csrfFetch } = useNuxtApp();
 const coursesStore = useCoursesStore();
 const courseFormRef = useTemplateRef('courseFormRef');
-const { initialState } = useForm('course');
+const { initialState } = useCourseForm();
 
 const state = ref({ ...initialState });
 const insertedCourse = ref<SelectCourse>();

@@ -19,7 +19,7 @@ const { $csrfFetch } = useNuxtApp();
 const enrollmentsStore = useEnrollmentsStore();
 const dashboardStore = useDashboardStore();
 const enrollmentFormRef = useTemplateRef('enrollmentFormRef');
-const { initialState } = useForm('enrollment');
+const { initialState } = useEnrollmentForm();
 
 const state = ref({ ...initialState });
 const updatedEnrollment = ref<SelectEnrollment>();

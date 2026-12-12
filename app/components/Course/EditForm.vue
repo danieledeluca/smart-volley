@@ -17,7 +17,7 @@ const { data: course, pending, error } = useLazyFetch(`/api/courses/${courseId}`
 const { $csrfFetch } = useNuxtApp();
 const coursesStore = useCoursesStore();
 const courseFormRef = useTemplateRef('courseFormRef');
-const { initialState } = useForm('course');
+const { initialState } = useCourseForm();
 
 const state = ref({ ...initialState });
 const updatedCourse = ref<SelectCourse>();

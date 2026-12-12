@@ -12,7 +12,7 @@ const { $csrfFetch } = useNuxtApp();
 const seasonsStore = useSeasonsStore();
 const dashboardStore = useDashboardStore();
 const seasonFormRef = useTemplateRef('seasonFormRef');
-const { initialState } = useForm('season');
+const { initialState } = useSeasonForm();
 
 const state = ref({ ...initialState });
 const insertedSeason = ref<SelectSeason>();

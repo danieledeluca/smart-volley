@@ -17,7 +17,7 @@ const { data: season, pending, error } = useLazyFetch(`/api/seasons/${seasonId}`
 const { $csrfFetch } = useNuxtApp();
 const seasonsStore = useSeasonsStore();
 const seasonFormRef = useTemplateRef('seasonFormRef');
-const { initialState } = useForm('season');
+const { initialState } = useSeasonForm();
 
 const state = ref({ ...initialState });
 const updatedSeason = ref<SelectSeason>();

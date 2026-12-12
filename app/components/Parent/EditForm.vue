@@ -17,7 +17,7 @@ const { data: parent, pending, error } = useLazyFetch(`/api/parents/${parentId}`
 const { $csrfFetch } = useNuxtApp();
 const parentsStore = useParentsStore();
 const parentFormRef = useTemplateRef('parentFormRef');
-const { initialState } = useForm('parent');
+const { initialState } = useParentForm();
 
 const state = ref({ ...initialState });
 const updatedParent = ref<SelectParent>();
