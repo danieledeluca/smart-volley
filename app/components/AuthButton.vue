@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { AvatarProps, ButtonProps, DropdownMenuItem, DropdownMenuProps, UserProps } from '@nuxt/ui';
 
-const { showMenuButton, collapsed, additionalItems, dropdownMenuProps, buttonProps, userProps } = defineProps<{
-    showMenuButton?: boolean;
+const { showOnlyIcon, collapsed, additionalItems, dropdownMenuProps, buttonProps, userProps } = defineProps<{
+    showOnlyIcon?: boolean;
     collapsed?: boolean;
     additionalItems?: DropdownMenuItem[];
     dropdownMenuProps?: Omit<DropdownMenuProps, 'items' | 'modal'>;
@@ -70,7 +70,7 @@ const dropdownMenuItems = computed(() => {
             :ui="{ content: collapsed ? 'w-48' : 'w-(--reka-dropdown-menu-trigger-width)' }"
         >
             <UButton
-                v-if="showMenuButton"
+                v-if="showOnlyIcon"
                 variant="ghost"
                 color="neutral"
                 icon="i-lucide-menu"
@@ -100,7 +100,7 @@ const dropdownMenuItems = computed(() => {
     <UButton
         v-else
         v-bind="buttonProps"
-        :label="$t('auth.sign_in.google')"
+        :label="!showOnlyIcon ? $t('auth.sign_in.google') : undefined"
         icon="i-logos-google-icon"
         :loading="isLoading"
         class="min-w-0"

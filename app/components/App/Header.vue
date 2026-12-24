@@ -14,7 +14,7 @@ const { canView } = storeToRefs(authStore);
         <template #right>
             <UColorModeButton />
             <AuthButton
-                :showMenuButton="isMobile"
+                :showOnlyIcon="isMobile"
                 :collapsed="true"
                 :additionalItems="canView ? [
                     {
